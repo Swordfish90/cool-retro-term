@@ -59,6 +59,36 @@ ColumnLayout {
                 checked: appSettings.blinkingCursor
                 onCheckedChanged: appSettings.blinkingCursor = checked
             }
+            RowLayout {
+                Layout.fillWidth: true
+                CheckBox {
+                    id: smoothScroll
+                    text: qsTr("Smooth Scrolling")
+                    checked: appSettings.smoothScroll
+                    onCheckedChanged: appSettings.smoothScroll = checked
+                }
+                Slider {
+                    id: smoothScrollSlider
+                    Layout.fillWidth: true
+                    enabled: smoothScroll.checked
+                    from: appSettings.minSmoothScrollDuration
+                    to: appSettings.maxSmoothScrollDuration
+                    stepSize: 10
+                    value: appSettings.smoothScrollDuration
+                    onValueChanged: appSettings.smoothScrollDuration = Math.round(value)
+                }
+                SizedLabel {
+                    enabled: smoothScroll.checked
+                    text: Math.round(smoothScrollSlider.value) + " ms"
+                }
+            }
+            CheckBox {
+                id: smoothScrollRedrawn
+                text: qsTr("Smooth Scrolling of Side-by-Side Windows and Pages (Experimental)")
+                enabled: smoothScroll.checked
+                checked: appSettings.smoothScrollRedrawn
+                onCheckedChanged: appSettings.smoothScrollRedrawn = checked
+            }
             CheckBox {
                 id: showMenubar
                 text: qsTr("Show Menubar")

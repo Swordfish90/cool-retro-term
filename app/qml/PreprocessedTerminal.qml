@@ -116,6 +116,8 @@ Item{
 
         fullCursorHeight: true
         blinkingCursor: appSettings.blinkingCursor
+        smoothScrollDuration: appSettings.smoothScroll ? appSettings.smoothScrollDuration : 0
+        smoothScrollRedrawn: appSettings.smoothScrollRedrawn
 
         colorScheme: "cool-retro-term"
 
