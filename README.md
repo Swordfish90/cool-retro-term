@@ -27,4 +27,33 @@ Alternatively, most distributions such as Ubuntu, Fedora or Arch already package
 
 ## Building
 
-Check out the wiki and follow the instructions on how to build it on [Linux](https://github.com/Swordfish90/cool-retro-term/wiki/Build-Instructions-(Linux)) and [macOS](https://github.com/Swordfish90/cool-retro-term/wiki/Build-Instructions-(macOS)).
+### Linux
+
+Clone the repository with its submodules:
+
+```sh
+git clone --recurse-submodules https://github.com/Swordfish90/cool-retro-term.git
+cd cool-retro-term
+```
+
+Install a C++ compiler, make, and the Qt 6 development packages for QML,
+Quick, Widgets, SQL, Quick Controls 2, and Shader Tools. Shader Tools must
+include the `qsb` executable. Package names vary by distribution.
+
+Use the Qt 6 qmake executable (often named `qmake6` on Debian-based systems).
+Check its version before building:
+
+```sh
+qmake6 -query QT_VERSION
+# The version must start with 6.
+qmake6 cool-retro-term.pro
+make -j"$(nproc)"
+```
+
+If your distribution names the Qt 6 executable `qmake`, use that command
+instead after checking `qmake -query QT_VERSION`. Run
+`git submodule update --init --recursive` if you cloned without submodules.
+
+### macOS
+
+See the [macOS build instructions](https://github.com/Swordfish90/cool-retro-term/wiki/Build-Instructions-(macOS)).
