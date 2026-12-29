@@ -31,7 +31,9 @@
 QString getNamedArgument(QStringList args, QString name, QString defaultName)
 {
     int index = args.indexOf(name);
-    return (index != -1) ? args[index + 1] : QString(defaultName);
+    if (index == -1 || index + 1 >= args.size() || args.at(index + 1).startsWith(QLatin1Char('-')))
+        return defaultName;
+    return args.at(index + 1);
 }
 
 QString getNamedArgument(QStringList args, QString name)
